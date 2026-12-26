@@ -754,5 +754,12 @@ function arrancar(d){
 window.claude?.hot?.snapshot(()=>({estado,t,puntos,reventadas,escapadas,hito,recordInicial}));
 window.claude?.hot?.ready?window.claude.hot.ready(arrancar):arrancar(window.claude?.hot?.data??{});
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 </body>
 </html>
